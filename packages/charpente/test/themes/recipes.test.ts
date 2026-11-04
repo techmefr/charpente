@@ -19,13 +19,20 @@ describe('recipes', () => {
     }
   })
 
-  it('draws the christmas gift border and ships its wrapping papers as variants', async () => {
+  it('draws wrapped Christmas gifts and ships its wrapping papers as variants', async () => {
     const recipes = await discoverThemes(repositoryRoot, 'recipes')
     const { css } = compile({ themes: recipes })
-    expect(css).toContain('border-image: url("data:image/svg+xml')
+    expect(css).toContain(encodeURIComponent('id="r"'))
     for (const paper of ['christmas', 'christmas-green', 'christmas-gold', 'christmas-snow']) {
       expect(css).toContain(`[data-charpente-theme="${paper}"]`)
     }
+  })
+
+  it('compiles the snowy winter variants and applies the map to the loading area', async () => {
+    const recipes = await discoverThemes(repositoryRoot, 'recipes')
+    const { css } = compile({ themes: recipes })
+    expect(css).toContain('data-charpente-theme="winter-snow"')
+    expect(css).toContain('[data-charpente-loading][data-charpente-theme="winter-topo"] {\n  background: #faf3e7')
   })
 
   it('is not part of the built-in themes', () => {

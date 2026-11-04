@@ -2,6 +2,7 @@ import { PAINT_TYPES, type Paint, type PaintType, type ThemeDef, type Tokens } f
 import { expandTheme } from './short-format'
 
 export interface ResolvedTheme {
+  backdrop?: string
   tokens: Tokens
   dark: Tokens
   paint: Partial<Record<PaintType, Paint>>
@@ -37,6 +38,7 @@ export const resolveTheme = (
     ? resolveTheme(def.extends, themes, [...chain, name])
     : { tokens: {}, dark: {}, paint: {} }
   return {
+    backdrop: def.backdrop ?? parent.backdrop,
     tokens: { ...parent.tokens, ...def.tokens },
     dark: { ...parent.dark, ...def.dark },
     paint: mergePaint(parent.paint, def.paint),

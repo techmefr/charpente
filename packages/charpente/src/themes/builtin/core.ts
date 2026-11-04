@@ -63,16 +63,16 @@ export const coreThemes: Record<string, ThemeDef> = {
   },
   dots: { pattern: 'dots' },
   cyberpunk: {
-    tokens: { base: '#0b1426', strong: '#16435a', accent: '#22d3ee', accent2: '#e879f9', shine: 'rgba(34,211,238,.18)' },
+    tokens: { base: '#10142d', strong: '#364879', accent: '#22d3ee', accent2: '#e879f9', shine: 'rgba(125,231,255,.38)' },
     pattern: {
-      fill: 'repeating-linear-gradient(0deg, transparent 0 3px, rgba(34,211,238,.07) 3px 4px), linear-gradient(125deg, var(--charpente-base) 45%, #251332)',
+      fill: 'repeating-linear-gradient(0deg, transparent 0 3px, rgba(34,211,238,.06) 3px 4px), linear-gradient(128deg, #121831 15%, #253362 37%, #3689a5 48%, #6857a0 56%, #863d8c 66%, #1a1837 87%)',
       size: 'auto, auto',
     },
-    radius: '6px',
+    radius: '0',
     style: {
-      boxShadow: 'inset 0 0 0 1px rgba(34,211,238,.55), inset -2px 0 0 var(--charpente-accent2), 0 0 8px rgba(34,211,238,.1)',
+      clipPath: 'polygon(0 min(9px, 22%), min(9px, 22%) 0, 100% 0, 100% calc(100% - min(9px, 22%)), calc(100% - min(9px, 22%)) 100%, 0 100%)',
+      boxShadow: 'inset 0 0 0 1px rgba(34,211,238,.64), inset -2px 0 0 var(--charpente-accent2)',
     },
-    paint: { text: { style: { borderRadius: '3px' } } },
   },
   web: {
     pattern: {
