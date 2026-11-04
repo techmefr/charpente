@@ -1,4 +1,4 @@
-import { isColor } from '../validate'
+import { isColor, isSafeCss } from '../validate'
 import { COLOR_KEYS, LEAVES, MOTION_NAMES, startState, type MotionName } from '../state'
 import { BUILTIN_NAMES } from '../share'
 import { h, labelled, optionList, section, uid } from './dom'
@@ -38,6 +38,66 @@ export const startControl = (store: Store, start: (name: string) => Promise<void
     refresh: () => {
       select.value = store.state.extends
       if (document.activeElement !== name) name.value = store.state.name
+    },
+  }
+}
+
+const starter = (name: string, kind: string) => {
+  const state = startState('', name)
+  state.siteColors = false
+  const gift = kind === 'gift'
+  const holo = kind === 'holo'
+  const snow = kind === 'snow'
+  const palette = holo ? { base: '#151b37', strong: '#415f9d', accent: '#3ad4e8', accent2: '#cf67da' }
+    : gift ? { base: '#d3ac76', strong: '#70121e', accent: '#bd2433', accent2: '#e5bc71' }
+      : snow ? { base: '#81998c', strong: '#667b70', accent: '#e9f4ef', accent2: '#f6fbff' }
+        : { base: '#a9bcd3', strong: '#8aa0ba', accent: '#e6f3fc', accent2: '#f4f9fe' }
+  state.colors = { light: palette, dark: { ...palette } }
+  state.backdrop = holo ? '#10142d' : gift ? '#fff6e8' : snow ? '#eef3ef'
+    : 'repeating-radial-gradient(ellipse at 24% 38%, #faf3e7 0 8px, #a7bac7 8px 9px, #faf3e7 9px 16px)'
+  for (const type of LEAVES) {
+    const large = type === 'media' || type === 'block'
+    const leaf = state.leaves[type]
+    leaf.fill = holo ? 'holographic' : gift && large ? 'hatch' : 'solid'
+    leaf.shape = holo ? '' : gift ? (large ? 'gift-wrap' : 'gift-wrap-band')
+      : snow ? (large ? 'snow-cap' : 'snow-cap-chip') : (large ? 'frost-card' : 'frost-chip')
+    if (holo) {
+      leaf.radius = '0'
+      leaf.clip = 'polygon(7% 0, 100% 0, 100% 76%, 93% 100%, 0 100%, 0 24%)'
+    }
+  }
+  return state
+}
+
+export const starterSection = (store: Store): Control => ({
+  root: section('Visual starters', true, h('div', { class: 'gen-chips' }, ...[
+    ['holo', 'Holographic'], ['gift', 'Wrapped gifts'], ['snow', 'Fresh snow'], ['map', 'Alpine frost'],
+  ].map(([kind, label]) => {
+    const button = h('button', { type: 'button', class: 'gen-button' }, label)
+    button.addEventListener('click', () => store.replace(starter(store.state.name, kind!)))
+    return button
+  }))).root,
+  refresh: () => {},
+})
+
+export const backdropSection = (store: Store): Control => {
+  const input = h('input', { type: 'text', placeholder: 'e.g. #faf3e7 or a CSS gradient' })
+  const presets = optionList(h('select'), [
+    ['', 'Inherit or clear'],
+    ['#10142d', 'Midnight'],
+    ['repeating-radial-gradient(ellipse at 24% 38%, #faf3e7 0 8px, #a7bac7 8px 9px, #faf3e7 9px 16px)', 'Alpine contours'],
+    ['linear-gradient(125deg, #11162e, #30214d)', 'Violet horizon'],
+  ])
+  presets.addEventListener('change', () => store.change((state) => (state.backdrop = presets.value)))
+  input.addEventListener('change', () => {
+    input.setCustomValidity(isSafeCss(input.value) && (!input.value || CSS.supports('background', input.value)) ? '' : 'Enter a valid CSS background.')
+    if (input.reportValidity()) store.change((state) => (state.backdrop = input.value.trim()))
+  })
+  return {
+    root: section('Backdrop', false, labelled('Background preset', presets), labelled('CSS background', input)).root,
+    refresh: () => {
+      if (document.activeElement !== input) input.value = store.state.backdrop
+      presets.value = store.state.backdrop
     },
   }
 }

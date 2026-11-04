@@ -30,3 +30,12 @@ export const SAMPLE_HTML = `
 </article>
 <ul class="gen-list">${row('A')}${row('B')}${row('M')}</ul>
 `
+
+export const VIDEO_SAMPLE_HTML = Array.from({ length: 4 }, (_, index) => `
+<article class="gen-card gen-video">
+  <img class="gen-video-thumbnail" alt="" src="${photo}">
+  <header class="gen-card-head">
+    <img class="gen-card-avatar" width="36" height="36" alt="" src="${avatar(String(index + 1))}">
+    <div class="gen-card-who"><h3>Weekend in the mountains</h3><span class="gen-muted">A film by the Charpente team</span></div>
+  </header>
+</article>`).join('')

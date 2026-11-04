@@ -3,6 +3,7 @@ import { expandHover } from './hover'
 import { expandTheme } from './short-format'
 
 export interface ResolvedTheme {
+  backdrop?: string
   tokens: Tokens
   dark: Tokens
   paint: Partial<Record<PaintType, Paint>>
@@ -44,6 +45,7 @@ export const resolveTheme = (
     ? resolveTheme(def.extends, themes, [...chain, name])
     : { tokens: {}, dark: {}, paint: {}, hover: {}, hoverMotion: 'none' as HoverMotion }
   return {
+    backdrop: def.backdrop ?? parent.backdrop,
     tokens: { ...parent.tokens, ...def.tokens },
     dark: { ...parent.dark, ...def.dark },
     paint: mergePaint(parent.paint, def.paint),

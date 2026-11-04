@@ -33,6 +33,7 @@ export interface LeafState {
 export interface GeneratorState {
   name: string
   extends: string
+  backdrop: string
   leaves: Record<PaintType, LeafState>
   siteColors: boolean
   colors: { light: Record<ColorKey, string>; dark: Record<ColorKey, string> }
@@ -72,6 +73,7 @@ const perLeaf = (make: () => LeafState): Record<PaintType, LeafState> => ({
 export const baseState = (): GeneratorState => ({
   name: 'my-theme',
   extends: '',
+  backdrop: '',
   leaves: perLeaf(inheritLeaf),
   siteColors: true,
   colors: { light: { ...LIGHT }, dark: { ...DARK } },

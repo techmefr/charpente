@@ -22,6 +22,7 @@ export const themeCss = (
     typedRule(type, resolved.paint[type] ?? {}, scopes, selector, { shapes, palette, scheme })
 
   const blocks: string[] = []
+  if (resolved.backdrop) blocks.push(`${scopes.join(',\n')} {\n  background: ${resolved.backdrop};\n}`)
   if (Object.keys(resolved.tokens).length > 0) {
     blocks.push(`${scopes.join(',\n')} {\n  ${tokenDeclarations(resolved.tokens)};\n}`)
   }

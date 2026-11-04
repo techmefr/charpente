@@ -4,12 +4,12 @@ import { decodeState, encodeState } from '../share'
 import { emptyState, startState, type GeneratorState } from '../state'
 import { codePanel, type SaveResult } from './code-panel'
 import { bordersSection, shapesSection } from './controls-shape'
-import { colorsSection, motionSection, startControl, targetControl } from './controls-misc'
+import { backdropSection, colorsSection, motionSection, starterSection, startControl, targetControl } from './controls-misc'
 import { hoverSection, paintSection } from './controls-paint'
 import { GENERATOR_CSS } from './css'
 import { h, labelled, section } from './dom'
 import { PREVIEW_THEME, previewCss } from './preview'
-import { SAMPLE_HTML } from './sample'
+import { SAMPLE_HTML, VIDEO_SAMPLE_HTML } from './sample'
 import { createStore } from './store'
 
 export interface GeneratorOptions {
@@ -42,8 +42,12 @@ export const mountGenerator = async (host: HTMLElement, options: GeneratorOption
   document.head.append(h('style', { 'data-generator': '' }, GENERATOR_CSS), previewStyle)
   const stage = h('div', { class: 'gen-stage gen-light' })
   const root = h('div', { class: 'gen-stage-grid', 'data-charpente-loading': true, 'data-charpente-theme': PREVIEW_THEME, 'aria-busy': 'true', role: 'group', 'aria-label': 'Live preview' })
-  root.innerHTML = SAMPLE_HTML
-  for (const button of root.querySelectorAll('button')) button.tabIndex = -1
+  const setSample = (videos: boolean): void => {
+    root.innerHTML = videos ? VIDEO_SAMPLE_HTML : SAMPLE_HTML
+    root.classList.toggle('gen-stage-videos', videos)
+    for (const button of root.querySelectorAll('button')) button.tabIndex = -1
+  }
+  setSample(false)
   stage.append(root)
 
   const ensure = async (name: string): Promise<void> => {
@@ -80,12 +84,14 @@ export const mountGenerator = async (host: HTMLElement, options: GeneratorOption
   const controls = [
     startControl(store, (name) => adopt(startState(name, store.state.name))),
     targetControl(store),
+    starterSection(store),
     shapesSection(store),
     bordersSection(store),
     paintSection(store),
     motionSection(store),
     hoverSection(store),
     colorsSection(store),
+    backdropSection(store),
   ]
   for (const control of controls) store.register(control)
 
@@ -100,9 +106,12 @@ export const mountGenerator = async (host: HTMLElement, options: GeneratorOption
     render()
   })
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const videos = h('input', { type: 'checkbox' })
+  videos.addEventListener('change', () => setSample(videos.checked))
   const toolbar = h(
     'div',
     { class: 'gen-toolbar' },
+    h('label', { class: 'gen-chip' }, videos, h('span', {}, 'Video grid')),
     h('label', { class: 'gen-chip' }, dark, h('span', {}, 'Dark preview')),
     h('label', { class: 'gen-chip' }, force, h('span', {}, reduced ? 'Play animations (your system asks for reduced motion)' : 'Force animations')),
   )

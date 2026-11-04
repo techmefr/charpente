@@ -103,6 +103,7 @@ export const sanitizeState = (input: unknown): GeneratorState => {
     ...baseState(),
     name: name as string,
     extends: css(data.extends, 'the starting theme'),
+    backdrop: css(data.backdrop ?? '', 'the backdrop'),
     leaves: Object.fromEntries(LEAVES.map((type) => [type, leaf(leaves[type])])) as GeneratorState['leaves'],
     siteColors: data.siteColors === true,
     colors: { light: palette(colors.light), dark: palette(colors.dark) },

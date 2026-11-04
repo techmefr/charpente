@@ -53,6 +53,7 @@ export const FILLS: FillPreset[] = [
     fill: `radial-gradient(circle at 25% 25%, ${STRONG} 1.6px, transparent 2px), radial-gradient(circle at 75% 75%, ${STRONG} 1.6px, transparent 2px), ${BASE}`,
     size: '9px 9px, 9px 9px, auto',
   },
+  { id: 'holographic', label: 'Holographic', fill: 'linear-gradient(128deg, var(--charpente-base) 15%, var(--charpente-accent) 46%, var(--charpente-accent2) 63%, var(--charpente-base) 87%)', size: '' },
   { id: 'topo', label: 'Topo', fill: `repeating-radial-gradient(ellipse at 30% 40%, transparent 0 7px, ${STRONG} 7px 8px), ${BASE}`, size: '' },
   {
     id: 'matrix',

@@ -49,6 +49,7 @@ export interface BorderImage {
 }
 
 export interface ThemeDef {
+  backdrop?: string
   extends?: string
   colors?: [base: string, strong: string]
   pattern?: string | PatternDef

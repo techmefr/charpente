@@ -81,6 +81,7 @@ export const stateToTheme = (input: GeneratorState): ThemeDef => {
   return {
     ...(state.extends && { extends: state.extends }),
     ...colorsOf(state),
+    ...(state.backdrop && { backdrop: state.backdrop }),
     ...(uniform ? { ...shortTheme(first), ...shapedPaint(first) } : Object.keys(paint).length > 0 && { paint: paint as Partial<Record<PaintType, Paint>> }),
     ...(hover !== undefined && { hover }),
     ...(state.hoverMotion !== 'inherit' && !(state.hoverMotion === 'none' && !state.extends) && { hoverMotion: state.hoverMotion }),

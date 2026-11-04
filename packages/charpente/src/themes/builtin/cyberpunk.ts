@@ -5,7 +5,7 @@ import { clipCut, edgeCut, perType } from './shapes'
 const CYAN = 'var(--charpente-accent)'
 const PINK = 'var(--charpente-accent2)'
 const SCAN = 'repeating-linear-gradient(0deg, transparent 0 3px, rgba(34,211,238,.07) 3px 4px)'
-const GROUND = 'linear-gradient(125deg, var(--charpente-base) 45%, #251332)'
+const GROUND = 'linear-gradient(128deg, var(--charpente-base) 15%, #253362 37%, #3689a5 48%, #6857a0 56%, #863d8c 66%, #1a1837 87%)'
 
 const CUTS: Record<PaintType, number> = { text: 5, media: 18, control: 9, block: 24 }
 const ACCENTS: Record<PaintType, string> = {
@@ -28,6 +28,6 @@ const paintOf = (type: PaintType): Paint => {
 }
 
 export const cyberpunk: ThemeDef = buildTheme(() => ({
-  tokens: { base: '#0b1426', strong: '#16435a', accent: '#22d3ee', accent2: '#e879f9', shine: 'rgba(34,211,238,.18)' },
+  tokens: { base: '#0b1426', strong: '#16435a', accent: '#22d3ee', accent2: '#e879f9', shine: 'rgba(125,231,255,.38)' },
   paint: perType(paintOf),
 }))

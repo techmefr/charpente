@@ -86,6 +86,7 @@ const unsupported = (def: ThemeDef): string[] => [
 export const defToState = (def: ThemeDef, name: string): ImportResult => {
   const ignored: string[] = []
   const state = startState(def.extends ?? '', name)
+  state.backdrop = def.backdrop ?? ''
   const paint = asPaint(def)
   for (const type of LEAVES) applyPaint(state.leaves[type], paint[type], ignored)
   applyHover(state, def, ignored)

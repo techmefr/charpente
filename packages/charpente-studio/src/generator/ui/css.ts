@@ -72,4 +72,11 @@ export const GENERATOR_CSS = `
 .gen-row-avatar { width: 2.25rem; height: 2.25rem; border-radius: 50% }
 .gen-row-text { display: grid; font-size: 0.88rem }
 @media (prefers-reduced-motion: reduce) { .gen * { transition: none !important } }
+
+.gen-stage-videos {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  padding: 12px;
+}
+.gen-video-thumbnail { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.gen-video .gen-card-avatar { width: 36px; height: 36px; }
 `
