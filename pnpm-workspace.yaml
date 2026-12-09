@@ -7,7 +7,14 @@ packages:
   - examples/solid
   - site
 overrides:
+  ws@>=8.0.0 <8.23.0: "^8.23.0"
+  ws@>=7.0.0 <7.5.14: "^7.5.14"
+  terser@<5.51.3: ">=5.51.3"
+  cross-spawn@<7.1.0: ^7.1.0
+  tar@<8.0.0: ">=8.0.0"
   vite@8: ">=8.3.5"
   image-size: ">=2.0.3"
+  minimatch@10: ">=11.0.1"
+  node-forge: ">=1.4.3"
 allowBuilds:
   esbuild: false

@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js'
+import { createSignal, flush } from 'solid-js'
 import { describe, expect, it, vi } from 'vitest'
 import { mount, useMountLifecycle } from './mount-charpente'
 
@@ -17,10 +17,13 @@ describe('Charpente ready', () => {
     })
     expect(root.hasAttribute('data-charpente-ready')).toBe(false)
     setLoading(false)
+    flush()
     expect(root.hasAttribute('data-charpente-ready')).toBe(true)
     vi.advanceTimersByTime(299)
+    flush()
     expect(root.hasAttribute('data-charpente-ready')).toBe(true)
     vi.advanceTimersByTime(2)
+    flush()
     expect(root.hasAttribute('data-charpente-ready')).toBe(false)
   })
 

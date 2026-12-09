@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { LoadingScope } from 'charpente'
 
 export interface CharpenteProps extends JSX.HTMLAttributes<HTMLElement> {

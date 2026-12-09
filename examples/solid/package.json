@@ -9,10 +9,11 @@
   "dependencies": {
     "charpente": "workspace:*",
     "charpente-solid": "workspace:*",
-    "solid-js": "^1.9.18"
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5"
   },
   "devDependencies": {
-    "vite": "^8.3.5",
-    "vite-plugin-solid": "^2.11.15"
+    "vite": "^8.4.1",
+    "vite-plugin-solid": "3.0.0-next.27"
   }
 }

@@ -1,18 +1,14 @@
-import { createEffect, createSignal, onMount, type Accessor } from 'solid-js'
+import { createSignal, onSettled, type Accessor } from 'solid-js'
 import { configuredScope } from 'charpente/dom'
 import type { CharpenteProps } from './charpente-props'
 
 export const createPageScope = (own: CharpenteProps, element: () => HTMLElement | undefined): Accessor<boolean> => {
-  const [page, setPage] = createSignal(own.scope === 'page')
+  const [configured, setConfigured] = createSignal(false)
 
-  onMount(() => {
+  onSettled(() => {
     const target = element()
-    if (own.scope === undefined && target) setPage(configuredScope(target) === 'page')
+    if (target) setConfigured(configuredScope(target) === 'page')
   })
 
-  createEffect(() => {
-    if (own.scope !== undefined) setPage(own.scope === 'page')
-  })
-
-  return page
+  return () => (own.scope === undefined ? configured() : own.scope === 'page')
 }

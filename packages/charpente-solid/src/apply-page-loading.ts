@@ -1,4 +1,4 @@
-import { createEffect, onCleanup, type Accessor } from 'solid-js'
+import { createEffect, type Accessor } from 'solid-js'
 import { setLoading } from 'charpente/dom'
 import type { CharpenteProps } from './charpente-props'
 
@@ -8,10 +8,9 @@ export const applyPageLoading = (
   page: Accessor<boolean>,
   ready: Accessor<boolean>,
 ): void => {
-  createEffect(() => {
-    const target = element()
-    if (!page() || !target) return
-    setLoading(target, {
+  createEffect(
+    () => ({
+      page: page(),
       loading: own.loading ?? false,
       theme: own.theme,
       motion: own.motion,
@@ -19,8 +18,12 @@ export const applyPageLoading = (
       stagger: own.stagger,
       reveal: own.reveal,
       ready: ready(),
-      scope: 'page',
-    })
-    onCleanup(() => setLoading(target, { loading: false, scope: 'page' }))
-  })
+    }),
+    ({ page: isPage, ...state }) => {
+      const target = element()
+      if (!isPage || !target) return
+      setLoading(target, { ...state, scope: 'page' })
+      return () => setLoading(target, { loading: false, scope: 'page' })
+    },
+  )
 }

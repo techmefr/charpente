@@ -32,7 +32,9 @@ jobs:
       - run: pnpm --dir examples/svelte exec svelte-kit sync
       - run: pnpm --filter ./examples/nuxt exec nuxt prepare
       - run: pnpm --filter site build
-      - uses: actions/upload-pages-artifact@v3
+      - run: pnpm --filter demo build
+      - run: cp -R demo/dist site/dist/demo
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist
 
@@ -44,4 +46,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

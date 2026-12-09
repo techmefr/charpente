@@ -9,9 +9,10 @@
     "check": "node scripts/check.mjs"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.42.8",
-    "astro": "^7.4.4",
+    "@astrojs/starlight": "0.43.2",
+    "astro": "^7.4.14",
     "charpente": "workspace:*",
-    "starlight-theme-rapide": "0.6.0"
+    "charpente-studio": "workspace:*",
+    "starlight-theme-rapide": "0.7.0"
   }
 }
