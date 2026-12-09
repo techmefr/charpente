@@ -1,5 +1,5 @@
-import { createComponent, mergeProps, splitProps, type JSX } from 'solid-js'
-import { Dynamic } from 'solid-js/web'
+import { createComponent, merge, omit } from 'solid-js'
+import { dynamic, type JSX } from '@solidjs/web'
 import { loadingAttributes } from 'charpente'
 import { applyPageLoading } from './apply-page-loading'
 import { booleanInert } from './boolean-inert'
@@ -9,7 +9,8 @@ import { createRevealReady } from './create-reveal-ready'
 import { screenReaderStatus } from './screen-reader-status'
 
 export const Charpente = (props: CharpenteProps): JSX.Element => {
-  const [own, rest] = splitProps(props, [
+  const rest = omit(
+    props,
     'loading',
     'tag',
     'theme',
@@ -23,40 +24,39 @@ export const Charpente = (props: CharpenteProps): JSX.Element => {
     'revealMs',
     'children',
     'style',
-  ])
-  const ready = createRevealReady(own)
+  )
+  const ready = createRevealReady(props)
 
   let element: HTMLElement | undefined
   const currentElement = () => element
-  const page = createPageScope(own, currentElement)
-  applyPageLoading(own, currentElement, page, ready)
+  const page = createPageScope(props, currentElement)
+  applyPageLoading(props, currentElement, page, ready)
 
   const attributes = () =>
     loadingAttributes(
       page()
-        ? { loading: false, capture: own.capture }
+        ? { loading: false, capture: props.capture }
         : {
-            capture: own.capture,
-            loading: own.loading ?? false,
-            theme: own.theme,
-            motion: own.motion,
-            delay: own.delay,
-            stagger: own.stagger,
-            reveal: own.reveal,
+            capture: props.capture,
+            loading: props.loading ?? false,
+            theme: props.theme,
+            motion: props.motion,
+            delay: props.delay,
+            stagger: props.stagger,
+            reveal: props.reveal,
           },
     )
 
   const style = () => {
-    const base = typeof own.style === 'object' && own.style !== null ? own.style : {}
+    const base = typeof props.style === 'object' && props.style !== null ? props.style : {}
     return { ...base, ...attributes().style }
   }
 
+  const Root = dynamic(() => props.tag ?? 'div')
+
   const root = createComponent(
-    Dynamic,
-    mergeProps(rest, () => booleanInert(attributes().attributes), {
-      get component() {
-        return own.tag ?? 'div'
-      },
+    Root,
+    merge(rest, () => booleanInert(attributes().attributes), {
       ref: (target: HTMLElement) => {
         element = target
       },
@@ -67,10 +67,10 @@ export const Charpente = (props: CharpenteProps): JSX.Element => {
         return style()
       },
       get children() {
-        return own.children
+        return props.children
       },
     }),
   )
 
-  return [root, () => screenReaderStatus(own)] as unknown as JSX.Element
+  return [root, () => screenReaderStatus(props)] as unknown as JSX.Element
 }

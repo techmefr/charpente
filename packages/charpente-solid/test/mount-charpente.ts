@@ -1,5 +1,5 @@
-import { createComponent } from 'solid-js'
-import { render } from 'solid-js/web'
+import { createComponent, flush } from 'solid-js'
+import { render } from '@solidjs/web'
 import { afterEach, beforeEach, vi } from 'vitest'
 import { Charpente, type CharpenteProps } from '../src'
 
@@ -15,6 +15,7 @@ export const isInert = (element: HTMLElement) =>
 
 export const mount = (props: CharpenteProps) => {
   dispose = render(() => createComponent(Charpente, props), host)
+  flush()
   return host.firstElementChild as HTMLElement
 }
 

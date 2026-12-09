@@ -1,5 +1,5 @@
-import { createComponent, type JSX } from 'solid-js'
-import { Dynamic } from 'solid-js/web'
+import { createComponent } from 'solid-js'
+import { dynamic, type JSX } from '@solidjs/web'
 import type { CharpenteProps } from './charpente-props'
 
 const SCREEN_READER_ONLY = {
@@ -11,10 +11,11 @@ const SCREEN_READER_ONLY = {
   'white-space': 'nowrap',
 } as const
 
+const Status = dynamic(() => 'span')
+
 export const screenReaderStatus = (own: CharpenteProps): JSX.Element | undefined =>
   own.loading && own.label
-    ? createComponent(Dynamic, {
-        component: 'span',
+    ? createComponent(Status, {
         role: 'status',
         style: SCREEN_READER_ONLY,
         children: own.label,

@@ -15,6 +15,8 @@ Solid wrapper for [charpente](https://github.com/techmefr/charpente): pure CSS s
 pnpm add charpente charpente-solid
 ```
 
+Requires Solid 2 (`solid-js` and `@solidjs/web`).
+
 Set up the charpente config and CSS as described in the [main README](https://github.com/techmefr/charpente#readme), then wrap the loading area:
 
 ```
