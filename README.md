@@ -45,8 +45,23 @@ Many skeleton libraries ask you to draw placeholder shapes yourself and ship Jav
 | --- | --- | --- |
 | Placeholder shapes | Described or duplicated by hand | Detected automatically from your real layout |
 | Runtime cost | JavaScript components | CSS generated at build time |
-| Look and feel | Configured per component | One config file, 18 themes plus recipes |
-| Frameworks | Often a single one | Vue, React, Svelte, Solid, Angular, Astro, Blade and vanilla |
+| Look and feel | Configured per component | One config file, 20 themes plus seasonal recipes |
+| Frameworks | Often a single one | Vue, React, Svelte, Solid, Preact, Angular, Astro, Blade, React Native and vanilla |
+
+### Compared with other libraries
+
+Read from each project's own documentation in December 2026.
+
+| Library | Where the shapes come from | What paints the skeleton | Frameworks | Built-in looks |
+| --- | --- | --- | --- | --- |
+| [react-loading-skeleton](https://github.com/dvtng/react-loading-skeleton) | `<Skeleton>` placed by hand, sized to the text style | React component | React | One highlight animation, custom colors |
+| [react-content-loader](https://github.com/danilowoz/react-content-loader) | SVG shapes written by hand, five presets | React component | React, React Native | One animation, custom colors |
+| [MUI Skeleton](https://mui.com/material-ui/react-skeleton/) | Placed by hand, four variants, can size itself from its children | React component | React | Pulse and wave |
+| [boneyard-js](https://github.com/0xGF/boneyard) | Captured from the real DOM in a headless browser at build time | Framework component and a generated registry | React, Preact, Vue, Svelte, Angular, React Native | Pulse, shimmer, solid |
+| [auto-skeleton-react](https://github.com/ShanukJ/auto-skeleton) | Measured from the DOM at runtime | React component | React | Pulse and shimmer |
+| **Charpente** | Detected from your markup by CSS selectors, optional capture mode | CSS generated at build time | Nine wrappers, vanilla and plain HTML | 20 themes, seven motions |
+
+Where the others are ahead: react-loading-skeleton, react-content-loader and MUI have years of production use and a far larger community, and hand-written SVG gives pixel-exact shapes. Charpente is young; pick it when you want skeletons that follow the page without writing them, and no JavaScript to paint them.
 
 ## Looks, motion and timing
 
@@ -60,7 +75,7 @@ Many skeleton libraries ask you to draw placeholder shapes yourself and ship Jav
 
 <p align="center"><sub>One layout, many looks. Six of them: cyberpunk, blueprint, brutalist, aurora, christmas, neon.</sub></p>
 
-**Motion**: shimmer, pulse and glitch, alone or combined, with an optional offset between elements.
+**Motion**: shimmer, pulse, glitch, crt, beam and two border beams, alone or combined, with an optional offset between elements.
 
 <p align="center">
   <img src="site/public/readme/motion.gif" alt="The same skeleton with the shimmer, pulse, pulse with offset and glitch motions" width="520">
@@ -108,15 +123,15 @@ pnpm add charpente    # or npm install / yarn add / bun add
 
 ```ts
 // vite.config.ts
-import { defineConfig } from vite
-import { charpente } from charpente/vite
+import { defineConfig } from 'vite'
+import { charpente } from 'charpente/vite'
 
 export default defineConfig({ plugins: [charpente()] })
 ```
 
 ```ts
 // entry point
-import virtual:charpente.css
+import 'virtual:charpente.css'
 ```
 
 ```html
@@ -133,10 +148,10 @@ Remove the attributes when your content is ready.
 Built-in theme names in `theme:` work with the Vite plugin and the CLI (Node build, no JavaScript at runtime). In a browser or React Native, import the theme object instead:
 
 ```ts
-import { compile } from charpente/lite
-import { cyberpunk } from charpente/themes
+import { compile } from 'charpente/lite'
+import { cyberpunk } from 'charpente/themes'
 
-compile({ themes: { cyberpunk }, defaultTheme: cyberpunk })
+compile({ themes: { cyberpunk }, defaultTheme: 'cyberpunk' })
 ```
 
 Only the themes you import end up in your bundle: `compile` goes from 24.2 kB to 14.6 kB minified with one theme, `nativeTheme` from 14.8 kB to 4.2 kB.
