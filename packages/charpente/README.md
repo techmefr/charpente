@@ -152,10 +152,10 @@ Built-in shapes: `gift`, `gift-wrap`, `gift-wrap-band`, `frost-card`, `frost-chi
 Theme names such as `theme: cyberpunk` are resolved by the Vite plugin and the CLI, in Node. To run `compile` or `nativeTheme` in a browser or React Native without the 20 built-in themes, use `charpente/lite` and import only the themes you need from `charpente/themes`:
 
 ```ts
-import { compile } from charpente/lite
-import { cyberpunk } from charpente/themes
+import { compile } from 'charpente/lite'
+import { cyberpunk } from 'charpente/themes'
 
-compile({ themes: { cyberpunk }, defaultTheme: cyberpunk })
+compile({ themes: { cyberpunk }, defaultTheme: 'cyberpunk' })
 ```
 
 Minified with esbuild, `compile` goes from 24.2 kB (7.7 kB gzip) to 14.6 kB (5.7 kB gzip) with one theme, and `nativeTheme` from 14.8 kB to 4.2 kB.
