@@ -39,8 +39,8 @@
     "charpente": ">=0.1.0"
   },
   "devDependencies": {
-    "@analogjs/vite-plugin-angular": "^3.2.0",
-    "@analogjs/vitest-angular": "^3.2.0",
+    "@analogjs/vite-plugin-angular": "^3.2.1",
+    "@analogjs/vitest-angular": "^3.2.1",
     "@angular/build": "^22.3.2",
     "@angular/compiler": "^22.3.4",
     "@angular/compiler-cli": "^22.3.4",
