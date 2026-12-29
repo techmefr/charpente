@@ -42,8 +42,8 @@
   "devDependencies": {
     "charpente": "workspace:^",
     "jsdom": "^31.3.0",
-    "@solidjs/web": "^2.0.5",
-    "solid-js": "^2.0.5",
+    "@solidjs/web": "^2.0.6",
+    "solid-js": "^2.0.6",
     "vitest": "^5.1.2"
   },
   "publishConfig": {
